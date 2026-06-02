@@ -77,9 +77,10 @@ ephemeral disk is fine.
    OPENROUTER_MODEL=moonshotai/kimi-k2.6:free
    ```
 
-3. Deploy. The worker stays online and starts scanning. Slash commands are **not** registered
-   on boot — run `pnpm run deploy` once (locally, or as a Railway one-off command on the
-   service) after the env is set. They only need re-running when command definitions change.
+3. Deploy. Slash commands register **automatically** — `railway.json` sets
+   `preDeployCommand: "pnpm run deploy"`, which runs once before each deployment goes live
+   (with your env vars available). Then the worker stays online and starts scanning. No manual
+   step needed.
 
 > Want a true one-click button that pre-fills the variable form for others? In Railway, open
 > the deployed project → **Settings → Generate Template from Project**, mark the variables as
